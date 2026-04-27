@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外賣騎手 - 四川重口味專送</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+        body{background:#f7f8fa;max-width:500px;margin:0 auto;padding:20px}
+        .header{background:#ff3a3a;color:#fff;padding:22px;border-radius:18px;text-align:center;margin-bottom:20px}
+        .shop{background:#fff;padding:18px;border-radius:14px;box-shadow:0 2px 10px #0001;margin-bottom:20px}
+        .card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 4px 15px #0001;margin-bottom:20px;display:none}
+        .card.active{display:block}
+        .btn{background:#4192ff;color:#fff;border:none;padding:16px;border-radius:14px;width:100%;font-size:16px;font-weight:700;margin-top:16px;cursor:pointer}
+        .btn-green{background:#24c18c}
+        .btn-red{background:#ff3a3a}
+        .btn-gray{background:#888}
+        .info{display:flex;justify-content:space-between;background:#fff;padding:16px;border-radius:14px;margin-bottom:20px}
+        .line{margin:10px 0;font-size:16px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>🚴 外賣騎手專送</h2>
+    <p>四川重口味 (土瓜灣店) 專屬配送</p>
+</div>
+
+<div class="shop">
+    <h3>🏪 店家資訊</h3>
+    <p>餐廳：四川重口味 (土瓜灣店)</p>
+    <p>地址：土瓜灣北帝街26號</p>
+</div>
+
+<div class="info">
+    <div>今日訂單：<span id="count">0</span> 單</div>
+    <div>總收入：<span id="money">0</span> 元</div>
+</div>
+
+<!-- 歡迎頁 -->
+<div class="card active" id="page1">
+    <h2>準備開始接單？</h2>
+    <button class="btn btn-green" onclick="go(2)">開始上班</button>
+</div>
+
+<!-- 訂單 -->
+<div class="card" id="page2">
+    <h3>📋 新訂單</h3>
+    <div class="line">🍽 餐點：<span id="food"></span></div>
+    <div class="line">📍 目的地：<span id="addr"></span></div>
+    <div class="line">📝 備註：<span id="note"></span></div>
+    <div class="line">💰 運費：<span id="fee"></span> 元</div>
+    <button class="btn" onclick="go(3)">前往取餐</button>
+</div>
+
+<!-- 取餐 -->
+<div class="card" id="page3">
+    <h3>🚚 前往店家取餐</h3>
+    <p>四川重口味 (土瓜灣店)</p>
+    <p>土瓜灣北帝街26號</p>
+    <button class="btn btn-green" onclick="go(4)">已取餐，開始送餐</button>
+</div>
+
+<!-- 送餐 -->
+<div class="card" id="page4">
+    <h3>🛵 前往顧客地址</h3>
+    <p>目的地：<span id="to"></span></p>
+    <button class="btn btn-red" onclick="finishOrder()">已送達，完成訂單</button>
+</div>
+
+<!-- 完成 -->
+<div class="card" id="page5">
+    <h2>🎉 訂單完成！</h2>
+    <p>本次收入：<span id="cash"></span> 元</p>
+    <button class="btn btn-green" onclick="newOrder()">繼續接單</button>
+    <button class="btn btn-gray" onclick="endWork()">結束工作</button>
+</div>
+
+<script>
+let count=0,money=0,fee=0;
+const foods=["麻辣水煮魚","香辣牛腱飯","麻婆豆腐飯","口水雞","麻辣香鍋","酸菜魚","擔擔麵","四川抄手"];
+const addrs=["土瓜灣馬頭圍道45號","土瓜灣浙江街18號","土瓜灣炮仗街72號","土瓜灣美善同道22號","土瓜灣下鄉道33號","紅磡蕪湖街68號"];
+const notes=["走青、少辣","多放辣油！","外賣員麻煩快點","門禁密碼8888","放門口就好，勿按門鐘","不要香菜"];
+
+function hide(){document.querySelectorAll(".card").forEach(e=>e.classList.remove("active"))}
+function go(n){hide();document.getElementById("page"+n).classList.add("active")}
+
+function newOrder(){
+    const f=foods[Math.random()*foods.length|0];
+    const a=addrs[Math.random()*addrs.length|0];
+    const n=notes[Math.random()*notes.length|0];
+    fee=30+Math.random()*40|0;
+    document.getElementById("food").innerText=f;
+    document.getElementById("addr").innerText=a;
+    document.getElementById("note").innerText=n;
+    document.getElementById("fee").innerText=fee;
+    document.getElementById("to").innerText=a;
+    go(2);
+}
+
+function finishOrder(){
+    count++;money+=fee;
+    document.getElementById("count").innerText=count;
+    document.getElementById("money").innerText=money;
+    document.getElementById("cash").innerText=fee;
+    go(5);
+}
+
+function endWork(){
+    alert(`今日收工！\n訂單：${count} 單\n收入：${money} 元`);
+    count=money=0;
+    document.getElementById("count").innerText=0;
+    document.getElementById("money").innerText=0;
+    go(1);
+}
+</script>
+</body>
+</html>
